@@ -53,10 +53,6 @@ FAIL {
 ```js
 GET /todo
 ```
-- Request
-```json
-
-```
 - Response
 ```json
 SUCCESS {
@@ -96,10 +92,6 @@ FAIL {
 
 ```js
 GET /todo/{2023-12-13}
-```
-- Request
-```json
-
 ```
 - Response
 ```json
@@ -242,10 +234,6 @@ FAIL {
 ```js
 GET /petdiary
 ```
-- Request
-```json
-
-```
 - Response
 ```json
 SUCCESS {
@@ -289,10 +277,6 @@ FAIL {
 
 ```js
 GET /petdiary/{day}
-```
-- Request
-```json
-
 ```
 - Response
 ```json
@@ -359,10 +343,6 @@ FAIL {
 
 ```js
 DELETE /petdiary/{petdiaryid}
-```
-- Request
-```json
-
 ```
 - Response
 ```json
