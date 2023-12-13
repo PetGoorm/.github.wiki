@@ -1,3 +1,13 @@
+# Request Header (로그인 이후 공통)
+
+```json
+{
+"Authorization" : "Bearer [accesstoken]",
+"Content-Type": "application/json"
+}
+```
+
+
 # TODO
 
 ### TODO 작성
