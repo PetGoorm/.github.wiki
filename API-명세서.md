@@ -1,4 +1,6 @@
-# Request Header (로그인 이후 공통)
+# Request Header
+
+### 로그인 이후 공통
 
 ```json
 {
