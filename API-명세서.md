@@ -369,7 +369,479 @@ FAIL {
     "error": "Fail"
 }
 ```
+- Request Header (로그인 이후 공통)
 
+```java
+{
+"Authorization" : "Bearer [accesstoken]",
+"Content-Type": "application/json"
+}
+```
+
+# 회원 (/member)
+
+## 가입
+
+```js
+POST /signup
+```
+
+- Request
+
+```json
+{
+"email" : "test@naver.com",
+"password" : "[비밀번호]",
+"memberName" : "홍길동",
+"nickname" : "닉네임",
+"phoneNumber" : "01012345678",
+"address" : "[주소]",
+"bcode" : "[법정동코드]"
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "회원가입이 성공했습니다.", "data" : [멤버 아이디]}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 이메일 중복체크
+
+```js
+GET /checkEmail?email=[입력한 이메일]
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "사용 가능한 이메일입니다.", "data" : "[입력한 이메일]"}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 닉네임 중복체크
+
+```js
+GET /checkNick?nickname=[입력한 닉네임]
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "사용 가능한 닉네임입니다.", "data" : "[입력한 닉네임]"}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+```json
+CONFLICT { "statusCode" : 409, "message" : "이미 존재하는 닉네임입니다.", "data" : null}
+```
+
+## 로그인
+
+```js
+POST /login
+```
+
+- Request
+
+```json
+{
+"email" : "test@naver.com",
+"password" : "[비밀번호]"
+}
+```
+
+- Response
+
+```java
+SUCCESS { "statusCode" : 200, "message" : "로그인에 성공했습니다.", 
+	  "data" : {
+		    "grantType" : "Bearer",
+		    "accessToken" : " ",
+		    "refreshToken" : " ",
+		    "refreshTokenExpirationTime" : 604800000,
+		    }
+	}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 토큰 재발급
+
+```js
+POST /reissue
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "Token 정보가 갱신되었습니다.", "data" : "[accessToken]" }
+```
+
+```json
+FAIL { "statusCode" : 5002, "message" : "Refresh token has expired", "data" : null }
+```
+
+## 로그아웃
+
+```js
+POST /logout
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "로그아웃 성공했습니다.", "data" : "[accessToken]" }
+```
+
+```json
+FAIL { "statusCode" : 400, "message" : "잘못된 요청입니다.", "data" : null }
+```
+
+## 비밀번호 변경
+
+```js
+PATCH /editpw
+```
+
+- Request
+
+```json
+{
+"nowPW" : "[현재 비밀번호]",
+"updatePW" : "[바꿀 비밀번호]"
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "비밀번호 변경에 성공했습니다.", "data" : [멤버 아이디] }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "비밀번호가 올바르지 않습니다", "data" : null }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 닉네임 변경
+
+```js
+PATCH /editnick
+```
+
+- Request
+
+```json
+{
+"nickname" : "[변경할 닉네임]",
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "닉네임 변경에 성공했습니다.", "data" : [멤버 아이디] }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 탈퇴
+
+```js
+DELETE /remove
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "회원 탈퇴에 성공했습니다.", "data" : [멤버 아이디] }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 개인정보 조회
+
+```js
+GET /myInfo
+```
+
+- Response
+
+```java
+SUCCESS { "statusCode" : 200, "message" : "멤버 정보 반환에 성공했습니다.",
+	  "data" : {
+		    "email" : "test@naver.com",
+		    "password" : "[비밀번호]",
+		    "memberName" : "홍길동",
+	            "nickname" : "닉네임",
+		    "phoneNumber" : "01012345678",
+		    "address" : "[주소]",
+		    "bcode" : "[법정동코드]"					
+                   }
+        }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 개인정보 수정
+
+```js
+PATCH /updateInfo
+```
+
+- Request
+
+```json
+{
+"memberName" : "홍길동",
+"phoneNumber" : "01012345678",
+"address" : "[주소]",
+"bcode" : "[법정동코드]"
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "회원 정보 수정에 성공했습니다.", "data" : [멤버 아이디]}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+# 펫(/pet)
+
+## 등록
+
+```js
+POST /petform
+```
+
+- Request
+
+```json
+{
+"petname" : "흰둥이",
+"age" : 3,
+"petUrl" : "[펫 이미지 업로드한 s3 주소]",
+"firstmet" : "2023-08-11",
+"type" : "진돗개",
+"weight" : 3
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "펫 등록에 성공했습니다.", "data" : [펫 id]}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 펫정보 조회
+
+```js
+GET /petinfo
+```
+
+- Response
+
+```java
+SUCCESS { "statusCode" : 200, "message" : "펫 정보 조회에 성공했습니다.",
+	  "data" : {
+		    "petId" : 1,
+		    "petname" : "흰둥이",
+		    "age" : 3,
+		    "petUrl" : "[펫 이미지 업로드한 s3 주소]",
+		    "firstmet" : "2023-08-11",
+		    "type" : "진돗개",
+		    "weight" : 3
+		   }
+        }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 펫정보 수정
+
+```js
+PUT /edit/{petId}
+```
+
+- Request
+
+```json
+{
+"petname" : "흰둥이",
+"age" : 3,
+"petUrl" : "[펫 이미지 업로드한 s3 주소]",
+"firstmet" : "2023-08-11",
+"type" : "진돗개",
+"weight" : 3
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "펫 수정에 성공했습니다.", "data" : [펫 id]}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 펫 삭제
+
+```js
+DELETE /remove/{petId}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "펫 삭제에 성공했습니다.", "data" : [펫 id]}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+# 댓글(/reply)
+
+## 등록
+
+```js
+POST /create
+```
+
+- Request
+
+```java
+{
+"content" : "댓글입니다.",
+"boardId" : [게시판 글 id],
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "댓글 등록에 성공했습니다.", 
+					"data" : [댓글 id]
+				}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 수정
+
+```js
+PUT /update/{rId}
+```
+
+- Request
+
+```json
+{
+"content" : "수정한 댓글입니다.",
+"boardId" : [게시판 글 id],
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "댓글 수정에 성공했습니다.", "data" : [댓글 id] }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 삭제
+
+```js
+DELETE /remove/{petId}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "댓글 삭제에 성공했습니다.", "data" : [댓글 id] }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
+
+## 댓글 목록 조회
+
+```js
+GET /list/{boardId}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "댓글 조회에 성공했습니다.", 
+	  "data":[
+		 {
+		   "content" : "댓글1",
+		   "regdate" : "2023-10-17T02:02:40.748636",
+		   "moddate" : "2023-10-18T03:52:56.83777",
+		   "writerNickname" : "[작성자 닉네임]",
+		   "mine" : true,
+		   "rid" : 86
+		  },
+		  {
+		   "content" : "댓글2",
+		   "regdate" : "2023-10-18T03:01:09.75094",
+		   "moddate" : "2023-10-18T03:01:09.75094",
+		   "writerNickname" : "[작성자 닉네임]",
+		   "mine" : true,
+		   "rid" : 88
+		  }
+		  ]
+	}
+```
+
+```json
+NOT FOUND { "statusCode" : 2001, "message" : "Post not found", "data" : null}
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
+```
 
 
 
