@@ -754,9 +754,7 @@ POST /create
 - Response
 
 ```json
-SUCCESS { "statusCode" : 200, "message" : "댓글 등록에 성공했습니다.", 
-					"data" : [댓글 id]
-				}
+SUCCESS { "statusCode" : 200, "message" : "댓글 등록에 성공했습니다.", "data" : [댓글 id]}
 ```
 
 ```json
@@ -771,7 +769,7 @@ PUT /update/{rId}
 
 - Request
 
-```json
+```java
 {
 "content" : "수정한 댓글입니다.",
 "boardId" : [게시판 글 id],
@@ -812,7 +810,7 @@ GET /list/{boardId}
 
 - Response
 
-```json
+```java
 SUCCESS { "statusCode" : 200, "message" : "댓글 조회에 성공했습니다.", 
 	  "data":[
 		 {
