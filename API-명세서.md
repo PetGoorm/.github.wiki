@@ -726,6 +726,406 @@ SUCCESS { "statusCode" : 200, "message" : "펫 삭제에 성공했습니다.", "
 FAIL { "statusCode" : 500, "message" : "예기치 못한 에러가 발생했습니다.", "data" : null}
 ```
 
+# 게시판
+## 게시물 작성
+
+```jsx
+POST /api/board/create
+```
+
+- Request
+
+```json
+{
+	title: "제목",
+  content: "내용",
+  category: "카테고리",
+  image: "이미지 s3 경로" // 선택
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "게시물 작성이 완료되었습니다.", boardId }
+```
+
+```json
+FAIL { 
+"statusCode" : 500, "message" : "서버에 오류가 발생했습니다." }
+```
+
+## 게시물 수정
+
+```jsx
+PUT /api/edit/{boardId}
+```
+
+- Request
+
+```json
+{
+	title: "수정될 제목",
+  content: "수정될 내용",
+  category: "수정될 카테고리",
+  image: "수정될 이미지의 s3 경로" // 선택
+}
+```
+
+- Response
+
+```json
+SUCCESS { "statusCode" : 200, "message" : "게시물이 수정되었습니다.", boardId }
+```
+
+```json
+FAIL { "statusCode" : 500, "message" : "서버에 오류가 발생했습니다." }
+
+FORBIDDEN { "statusCode" : 403, "message" : "게시물 수정 권한이 없습니다." }
+```
+
+## 게시물 리스트 조회 (depth 1. 주소 기반)
+
+// 법정동 주소인 bcode를 기반으로, 접속하는 회원의 bcode와 일치하는 bcode 정보를 가진 모든 게시물을 조회 (DESC)
+
+```jsx
+GET /api/board/list
+```
+
+- Response
+
+```json
+SUCCESS {
+    "statusCode": 200,
+    "message": null,
+    "data": [
+        {
+            "boardId": 3,
+            "title": "제목",
+            "content": "내용",
+            "category": "카테고리",
+            "image": "이미지 s3 경로",
+            "writerNickname": "작성자 닉네임",
+            "regdate": "2023-12-13T11:37:19.054839",
+            "moddate": "2023-12-13T11:37:19.054839",
+            "clickCnt": 1,
+            "bcode": "4113510800"
+        },
+        {
+            "boardId": 2,
+            "title": "제목",
+            "content": "내용",
+            "category": "카테고리",
+            "image": "이미지 s3 경로",
+            "writerNickname": "작성자 닉네임",
+            "regdate": "2023-12-13T11:28:22.10792",
+            "moddate": "2023-12-13T11:36:30.081199",
+            "clickCnt": 1,
+            "bcode": "4113510800"
+        },
+        {
+            "boardId": 1,
+                        "title": "제목",
+            "content": "내용",
+            "category": "카테고리",
+            "image": "이미지 s3 경로",
+            "writerNickname": "작성자 닉네임",
+            "regdate": "2023-11-19T04:45:10.859067",
+            "moddate": "2023-11-19T04:45:10.859067",
+            "clickCnt": 4,
+            "bcode": "4113510800"
+        }
+    ]
+}
+```
+
+```json
+FAIL { "statusCode": 200 : 500, "message" : "예기치 못한 에러가 발생했습니다." }
+NO_CONTENT { "statusCode": 200 : 204, "message" : "게시물이 없습니다." }
+```
+
+## 게시물 리스트 조회 (depth 2. 카테고리 기반)
+
+주소별 게시물 리스트 조회한 결과를, 카테고리별로 조회. 여기선 페이징을 쓴다.
+
+```jsx
+GET /api/board/page?page={pageNumber}&category={category}
+```
+
+- Response
+
+```json
+SUCCESS {
+    "statusCode": 200,
+    "message": null,
+    "data": {
+        "content": [
+                    {
+            "boardId": 2,
+            "title": "제목",
+            "content": "내용",
+            "category": "카테고리",
+            "image": "이미지 s3 경로",
+            "writerNickname": "작성자 닉네임",
+            "regdate": "2023-12-13T11:28:22.10792",
+            "moddate": "2023-12-13T11:36:30.081199",
+            "clickCnt": 1,
+            "bcode": "4113510800"
+        },
+        {
+            "boardId": 1,
+                        "title": "제목",
+            "content": "내용",
+            "category": "카테고리",
+            "image": "이미지 s3 경로",
+            "writerNickname": "작성자 닉네임",
+            "regdate": "2023-11-19T04:45:10.859067",
+            "moddate": "2023-11-19T04:45:10.859067",
+            "clickCnt": 4,
+            "bcode": "4113510800"
+        }
+    ]
+        ],
+        "pageable": {
+            "sort": {
+                "empty": true,
+                "sorted": false,
+                "unsorted": true
+            },
+            "offset": 0,
+            "pageSize": 5,
+            "pageNumber": 0,
+            "paged": true,
+            "unpaged": false
+        },
+        "totalPages": 1,
+        "totalElements": 2,
+        "last": true,
+        "number": 0,
+        "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+        },
+        "size": 5,
+        "numberOfElements": 2,
+        "first": true,
+        "empty": false
+    }
+}
+```
+
+```json
+FAIL { "statusCode": 200 : 500, "message" : "서버에 오류가 발생했습니다." }
+NO_CONTENT { "statusCode": 200 : 204, "message" : "게시물이 없습니다." }
+```
+
+## 게시물 검색 - 제목으로 검색
+
+파라미터로 페이지 번호, 카테고리, 검색 키워드, 검색 구분 플래그(검색 키워드와 동일) 을 받는다.
+
+```jsx
+GET /api/board/page?page={pageNumber}&category={category}&keyword={search_keyword}&search={search_keyword}
+```
+
+- Response
+
+```json
+
+SUCCESS {
+    "statusCode": 200,
+    "message": null,
+    "data": {
+        "content": [
+            {
+                "boardId": 39,
+                "title": "제목",
+                "content": "내용",
+                "category": "walk-with",
+                "image": "",
+                "writerNickname": "만도",
+                "regdate": "2023-12-13T11:37:19.054839",
+                "moddate": "2023-12-13T14:35:37.873177",
+                "clickCnt": 1,
+                "bcode": "4113510800"
+            },
+            {
+                "boardId": 38,
+                "title": "제목",
+                "content": "123",
+                "category": "show-off",
+                "image": "https://petgoorm-upload-images.s3.amazonaws.com/pet-profile/202312132028_3yjzfplnp.png",
+                "writerNickname": "만도",
+                "regdate": "2023-12-13T11:28:22.10792",
+                "moddate": "2023-12-13T11:36:30.081199",
+                "clickCnt": 1,
+                "bcode": "4113510800"
+            }
+        ],
+        "pageable": {
+            "sort": {
+                "empty": true,
+                "sorted": false,
+                "unsorted": true
+            },
+            "offset": 0,
+            "pageSize": 5,
+            "pageNumber": 0,
+            "paged": true,
+            "unpaged": false
+        },
+        "totalPages": 1,
+        "totalElements": 2,
+        "last": true,
+        "number": 0,
+        "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+        },
+        "size": 5,
+        "numberOfElements": 2,
+        "first": true,
+        "empty": false
+    }
+}
+```
+
+```json
+FAIL { "statusCode": 200 : 500, "message" : "서버에 오류가 발생했습니다." }
+NO_CONTENT { "statusCode": 200 : 204, "message" : "게시물이 없습니다." }
+```
+
+## 게시물 검색 - 제목 + 내용으로 검색
+
+파라미터로 페이지 번호, 카테고리, 검색 키워드, 검색 구분 플래그(plus)를 받는다.
+
+```jsx
+GET /api/board/page?page={pageNumber}&category={category}&keyword={search_keyword}&search=plus
+```
+
+- Response
+
+```json
+
+//푸바오로 검색했을 시 
+SUCCESS {
+    "statusCode": 200,
+    "message": null,
+    "data": {
+        "content": [
+            {
+                "boardId": 35,
+                "title": "오늘 저녁 8시 화랑 공원 산책하실 분!",
+                "content": "눈을 좋아하는 푸바오와 산책할 친구들을 구해요~!",
+                "category": "walk-with",
+                "image": "https://petgoorm-upload-images.s3.amazonaws.com/pet-profile/202311191341_pksskj6o1.jpeg",
+                "writerNickname": "만도",
+                "regdate": "2023-11-19T04:41:39.948354",
+                "moddate": "2023-12-13T11:16:48.476832",
+                "clickCnt": 2,
+                "bcode": "4113510800"
+            }
+        ],
+        "pageable": {
+            "sort": {
+                "empty": true,
+                "sorted": false,
+                "unsorted": true
+            },
+            "offset": 0,
+            "pageSize": 5,
+            "pageNumber": 0,
+            "paged": true,
+            "unpaged": false
+        },
+        "totalPages": 1,
+        "totalElements": 1,
+        "last": true,
+        "number": 0,
+        "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+        },
+        "size": 5,
+        "numberOfElements": 1,
+        "first": true,
+        "empty": false
+    }
+}
+```
+
+```json
+FAIL { "statusCode": 200 : 500, "message" : "서버에 오류가 발생했습니다." }
+NO_CONTENT { "statusCode": 200 : 204, "message" : "게시물이 없습니다." }
+```
+
+## 게시물 상세
+
+```jsx
+GET /api/board/{boardId}
+```
+
+- Response
+
+```json
+SUCCESS{
+    "statusCode": 200,
+    "message": null,
+    "data": {
+        "boardId": 38,
+        "title": "제목",
+        "content": "123",
+        "category": "show-off",
+        "image": "https://petgoorm-upload-images.s3.amazonaws.com/pet-profile/202312132028_3yjzfplnp.png",
+        "writerNickname": "만도",
+        "regdate": "2023-12-13T11:28:22.10792",
+        "moddate": "2023-12-13T11:36:30.081199",
+        "clickCnt": 1,
+        "bcode": "4113510800"
+    }
+}
+```
+
+```json
+FAIL { "statusCode": 200, "message" : "서버에 오류가 발생했습니다." }
+NO_CONTENT { "statusCode": 200 : 204, "message" : "게시물이 없습니다." }
+```
+
+## 게시물 삭제
+
+```jsx
+DELETE /board/study/{board_seq}
+```
+
+- Response
+
+```
+SUCCESS {
+    "statusCode": 200,
+    "message": "게시물이 삭제되었습니다.",
+}
+```
+
+```
+FAIL { "code" : 500, "message" : "Fail" }
+
+FORBIDDEN {
+    "statusCode": 403,
+    "message": "게시물 삭제 권한이 없습니다.",
+}
+```
+
+## 최신 5개 게시물 조회
+
+```jsx
+GET /api/board/recently
+```
+
+- Response
+
+
 # 댓글(/reply)
 
 ## 등록
