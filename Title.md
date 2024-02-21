@@ -49,7 +49,7 @@
  
 <br>
 
-# 🐾 Tech Stack
+# 🐾 기술 스택
 
 |사용 언어| ![TS badge](https://img.shields.io/badge/-TypeScript-%2361DAFB?logo=TypeScript&logoColor=white&style=for-the-badge) ![Java Badge](https://img.shields.io/badge/-Java-%23ED8B00?logo=Java&logoColor=white&style=for-the-badge)|
 |------|:---|
@@ -60,8 +60,8 @@
 
 <br>
 
-# 🐾 CI / CD 
-![펫구름 drawio](https://github.com/PetGoorm/petgoorm-before-/assets/113974911/1d2dfd31-cb11-42cd-b3ee-7c635ece4fa5)
+# 🐾 CI / CD 파이프라인
+<img src="https://github.com/PetGoorm/petgoorm-before-/assets/113974911/1d2dfd31-cb11-42cd-b3ee-7c635ece4fa5"  width="1000" height="1000" align="center" >
 
 <br>
 
