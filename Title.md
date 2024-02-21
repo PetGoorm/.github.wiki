@@ -46,7 +46,7 @@
 - Gathertown
   - 정기미팅은 매주 수요일 오후 8시에 진행합니다. 
   <img width="300" alt="image" src="https://github.com/PetGoorm/frontend/assets/113974911/0411198c-690d-4ec6-8614-dd0f96564f82">
-- wiki
+- Wiki
   - [API 명세서](https://github.com/PetGoorm/.github/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)
  
 <br>
