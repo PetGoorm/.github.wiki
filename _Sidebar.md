@@ -1,1 +1,1 @@
-<h1><a href= "https://github.com/PetGoorm/.github/wiki/%F0%9F%90%B6%ED%8E%AB%EA%B5%AC%EB%A6%84%F0%9F%98%BA">🐶펫구름😺</a></h1>
+<h1><a href= "https://github.com/PetGoorm/.github/wiki">🐶펫구름😺</a></h1>
