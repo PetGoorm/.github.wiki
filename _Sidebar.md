@@ -9,5 +9,5 @@
        <li>게시판</li>
        <li>댓글</li>
    </ul>
-
+<h1><a href= "https://github.com/PetGoorm/.github/wiki/ERD-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8">✏️ ERD 다이어그램 </a></h1>
 
