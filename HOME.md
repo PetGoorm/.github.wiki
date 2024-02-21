@@ -63,7 +63,7 @@
 <br>
 
 # 🐾 CI / CD 파이프라인
-<img src="https://github.com/PetGoorm/petgoorm-before-/assets/113974911/1d2dfd31-cb11-42cd-b3ee-7c635ece4fa5"  width="1000" height="1000" align="center" >
+<img src="https://github.com/PetGoorm/petgoorm-before-/assets/113974911/1d2dfd31-cb11-42cd-b3ee-7c635ece4fa5"  width="1200" height="1000" align="center" >
 
 <br>
 
